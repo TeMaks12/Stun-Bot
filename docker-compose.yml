@@ -1,0 +1,25 @@
+name: stun-bot
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    networks:
+      bot_api:
+        aliases:
+          - stun-bot
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:'+process.env.BOT_PORT+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+networks:
+  bot_api:
+    external: true
+    name: ${BOT_NETWORK_NAME:?required}
