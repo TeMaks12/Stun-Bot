@@ -10,7 +10,7 @@ let ready=false;
 const server=createServer(async(req,res)=>{
  if(req.url?.startsWith('/bridge/')){await bridge.handle(req,res);return;}
  if(req.method==='GET'&&req.url==='/healthz'){res.writeHead(ready?200:503).end();return;}
- if(req.method!=='POST'||req.url!=='/telegram/webhook'){res.writeHead(404).end();return;}
+ if(req.method!=='POST'||req.url!==env.WEBHOOK_PATH){res.writeHead(404).end();return;}
  if(!eq(String(req.headers['x-telegram-bot-api-secret-token']??''),env.WEBHOOK_SECRET)){res.writeHead(403).end();return;}
  if(!ready){res.writeHead(503).end();return;}
  try{
@@ -32,7 +32,7 @@ while(!ready){
   ready=true;
  }catch{console.error('Telegram configuration unavailable; retry in 10 seconds');await new Promise(r=>setTimeout(r,10000));}
 }
-console.log('Stun bot started');
+console.log('Stun bot started (Bothost webhook v2: '+env.WEBHOOK_PATH+')');
 type Notice={id:string;claim:string;telegram_id:string;message:string};
 let running=false;
 async function deliver(){
