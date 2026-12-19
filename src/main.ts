@@ -27,12 +27,12 @@ await new Promise<void>((resolve,reject)=>{server.once('error',reject);server.li
 while(!ready){
  try{
   await bot.init();
-  await bot.api.setMyCommands([{command:'start',description:'Вход и подписка'},{command:'status',description:'Статус подписки'},{command:'applications',description:'Мои заявки'},{command:'site',description:'Открыть сайт'}]);
+  await bot.api.setMyCommands([{command:'start',description:'Вход на сайт'},{command:'applications',description:'Мои заявки'},{command:'site',description:'Перейти на сайт'}]);
   await bot.api.setWebhook(env.WEBHOOK_URL,{secret_token:env.WEBHOOK_SECRET,allowed_updates:['message','callback_query']});
   ready=true;
  }catch{console.error('Telegram configuration unavailable; retry in 10 seconds');await new Promise(r=>setTimeout(r,10000));}
 }
-console.log('Stun bot started (Bothost webhook v2: '+env.WEBHOOK_PATH+')');
+console.log('Stun bot started (Bothost login v3: '+env.WEBHOOK_PATH+')');
 type Notice={id:string;claim:string;telegram_id:string;message:string};
 let running=false;
 async function deliver(){
